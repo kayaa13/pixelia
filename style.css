@@ -1,0 +1,315 @@
+/* =========================
+   RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #000;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =========================
+   INTRO
+========================= */
+
+#intro {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #000;
+    overflow: hidden;
+}
+
+.intro-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.logo-group {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    opacity: 0;
+}
+
+/* =========================
+   LOGO
+========================= */
+
+#pixelia-logo {
+    color: #fff;
+    font-size: clamp(3rem, 12vw, 10rem);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-align: center;
+    white-space: nowrap;
+    line-height: 1;
+}
+
+/* =========================
+   SUBTITLE
+========================= */
+
+#creative-studio {
+    color: #fff;
+    font-size: clamp(0.7rem, 1.2vw, 1rem);
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    margin-top: 22px;
+    text-align: center;
+}
+
+/* =========================
+   SCANLINES - LOGO
+========================= */
+
+.logo-group::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.45) 3px,
+        rgba(0, 0, 0, 0.45) 4px
+    );
+
+    opacity: 0;
+}
+
+#intro.crt-active .logo-group::after {
+    opacity: 1;
+}
+
+/* =========================
+   INTRO MESSAGE
+========================= */
+
+#intro-message {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 90%;
+    color: #fff;
+    font-size: clamp(1.5rem, 4vw, 3.5rem);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.1;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, -50%);
+}
+
+/* SCANLINES - MESSAGE */
+
+#intro-message::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 2px,
+        rgba(0, 0, 0, 0.45) 3px,
+        rgba(0, 0, 0, 0.45) 4px
+    );
+}
+
+/* =========================
+   CRT EFFECT - SCREEN
+========================= */
+
+#intro::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 20;
+
+    background: repeating-linear-gradient(
+        to bottom,
+        rgba(255,255,255,0.025) 0px,
+        rgba(255,255,255,0.025) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+
+    opacity: 0;
+}
+
+#intro.crt-active::before {
+    opacity: 1;
+    animation: scanlineFlicker 0.12s infinite;
+}
+
+#intro::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 21;
+
+    background: radial-gradient(
+        ellipse at center,
+        transparent 65%,
+        rgba(0,0,0,0.45) 100%
+    );
+
+    opacity: 0;
+}
+
+#intro.crt-active::after {
+    opacity: 1;
+}
+
+/* =========================
+   SCANLINE ANIMATION
+========================= */
+
+@keyframes scanlineFlicker {
+    0% {
+        opacity: 0.7;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    100% {
+        opacity: 0.85;
+    }
+}
+
+/* =========================
+   GLITCH EXIT
+========================= */
+
+#intro.glitch-out {
+    animation: introExit 0.65s ease-out forwards;
+}
+
+@keyframes introExit {
+
+    0% {
+        opacity: 1;
+        filter: none;
+    }
+
+    15% {
+        opacity: 0.8;
+        filter: contrast(1.5);
+    }
+
+    30% {
+        opacity: 1;
+        filter: blur(0.5px);
+    }
+
+    45% {
+        opacity: 0.7;
+        filter: contrast(2);
+    }
+
+    60% {
+        opacity: 1;
+        filter: blur(1px);
+    }
+
+    80% {
+        opacity: 0.5;
+        filter: blur(2px);
+    }
+
+    100% {
+        opacity: 0;
+        filter: blur(8px);
+    }
+}
+
+/* =========================
+   HERO VIDEO
+========================= */
+
+#hero {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+    background: #000;
+}
+
+#hero-video,
+#soldado-video,
+#escape-video,
+#mercedes-video {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: opacity 1.5s ease-in-out;
+}
+
+#hero-video {
+    opacity: 1;
+}
+
+#soldado-video,
+#escape-video,
+#mercedes-video {
+    opacity: 0;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+
+    #pixelia-logo {
+        font-size: 14vw;
+        letter-spacing: 0.08em;
+    }
+
+    #creative-studio {
+        font-size: 0.75rem;
+        letter-spacing: 0.35em;
+        margin-top: 16px;
+    }
+
+    #intro-message {
+        font-size: 8vw;
+    }
+}
